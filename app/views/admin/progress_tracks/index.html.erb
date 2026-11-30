@@ -1,1 +1,16 @@
-Just a happy little index wating for something to do. Hope you can see me !
+
+
+<% content_for :title, "Progress Tracks" %>
+
+<h1>Progress Tracks</h1>
+
+<div id="admin_progress_tracks">
+  <% @admin_progress_tracks.each do |progress_track| %>
+    <%= render progress_track %>
+    <p>
+      <%= link_to "Show this progress track", progress_track %>
+    </p>
+  <% end %>
+</div>
+
+<%= link_to "New progress track", new_admin_progress_track_path %>

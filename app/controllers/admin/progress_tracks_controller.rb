@@ -9,14 +9,14 @@ class Admin::ProgressTracksController < Admin::BaseController
   end
 
   def new
-    @admin_progress_track = Admin::Progress_Track.new
+    @admin_progress_track = Admin::ProgressTrack.new
   end
 
   def edit
   end
 
   def create
-    @admin_progress_track = Admin::ProgresTrack.new(admin_progress_track_params)
+    @admin_progress_track = Admin::ProgressTrack.new(admin_progress_track_params)
 
     respond_to do |format|
       if @admin_progress_track.save
@@ -61,11 +61,11 @@ class Admin::ProgressTracksController < Admin::BaseController
   private
 
     def set_admin_progress_track
-      @admin_progress_track = Admin::progress_track.find(params.expect(:id))
+      @admin_progress_track = Admin::ProgressTrack.find(params.expect(:id))
     end
 
 
     def admin_progress_track_params
-      params.expect(admin_progress_track [ :title, :body ])
+      params.expect(admin_progress_track: [ :title, :description, :category ])
     end
 end
