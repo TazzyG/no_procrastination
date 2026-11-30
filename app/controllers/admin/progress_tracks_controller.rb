@@ -1,28 +1,26 @@
-class Admin::ProgressTrackController < Admin::BaseController
+class Admin::ProgressTracksController < Admin::BaseController
   before_action :set_admin_progress_track, only: %i[ show edit update destroy ]
 
   def index
-    @admin_progress_trackers = Admin::progress_track.all
+    @admin_progress_tracks = Admin::ProgressTrack.all
   end
 
   def show
   end
 
   def new
-    @admin_progress_track = Admin::progress_track.new
+    @admin_progress_track = Admin::Progress_Track.new
   end
 
   def edit
   end
 
   def create
-    @admin_progress_track = Admin::progress_track.new(admin_progress_track_params)
+    @admin_progress_track = Admin::ProgresTrack.new(admin_progress_track_params)
 
     respond_to do |format|
-      if @admin_progress_track
-        .save
-        format.html { redirect_to @admin_progress_track
-        , notice: "progress_track
+      if @admin_progress_track.save
+        format.html { redirect_to @admin_progress_track, notice: "progress_track
          was successfully created." }
         format.json { render :show, status: :created, location: @admin_progress_track
        }
@@ -37,8 +35,7 @@ class Admin::ProgressTrackController < Admin::BaseController
   def update
     respond_to do |format|
       if @admin_progress_track.update(admin_progress_track_params)
-        format.html { redirect_to @admin_progress_track
-        , notice: "progress_track
+        format.html { redirect_to @admin_progress_track, notice: "progress_track
          was successfully updated.", status: :see_other }
         format.json { render :show, status: :ok, location: @admin_progress_track
        }
@@ -64,13 +61,11 @@ class Admin::ProgressTrackController < Admin::BaseController
   private
 
     def set_admin_progress_track
-      @admin_progress_track
-       = Admin::progress_track.find(params.expect(:id))
+      @admin_progress_track = Admin::progress_track.find(params.expect(:id))
     end
 
 
-    def admin_progress_track
-      _params
+    def admin_progress_track_params
       params.expect(admin_progress_track [ :title, :body ])
     end
 end

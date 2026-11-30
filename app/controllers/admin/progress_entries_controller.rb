@@ -1,4 +1,4 @@
-class Admin::ProgressEntryController < Admin::BaseController
+class Admin::ProgressEntriesController < Admin::BaseController
   before_action :set_admin_progress_entry, only: %i[ show edit update destroy ]
 
   def index

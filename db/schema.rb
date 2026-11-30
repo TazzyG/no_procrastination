@@ -49,17 +49,16 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_11_214331) do
     t.datetime "updated_at", null: false
   end
 
-  create_table "progress_entries", force: :cascade do |t|
+  create_table "admin_progress_entries", force: :cascade do |t|
     t.bigint "progress_track_id", null: false
-    t.datetime "recorded_at"
     t.text "notes"
     t.json "metrics"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.index ["progress_track_id"], name: "index_progress_entries_on_progress_track_id"
+    t.index ["progress_track_id"], name: "index_admin_progress_entries_on_progress_track_id"
   end
 
-  create_table "progress_tracks", force: :cascade do |t|
+  create_table "admin_progress_tracks", force: :cascade do |t|
     t.string "title"
     t.string "category"
     t.text "description"
@@ -86,6 +85,6 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_11_214331) do
 
   add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
-  add_foreign_key "progress_entries", "progress_tracks"
+  add_foreign_key "admin_progress_entries", "admin_progress_tracks", column: "progress_track_id"
   add_foreign_key "sessions", "users"
 end

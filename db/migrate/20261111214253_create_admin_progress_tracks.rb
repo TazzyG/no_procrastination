@@ -1,6 +1,6 @@
-class CreateProgressTracks < ActiveRecord::Migration[8.1]
+class CreateAdminProgressTracks < ActiveRecord::Migration[8.1]
   def change
-    create_table :progress_tracks do |t|
+    create_table :admin_progress_tracks do |t|
       t.string :title
       t.string :category
       t.text :description
