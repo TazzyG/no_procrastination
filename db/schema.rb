@@ -49,21 +49,14 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_11_214331) do
     t.datetime "updated_at", null: false
   end
 
-  create_table "admin_progress_entries", force: :cascade do |t|
-    t.bigint "progress_track_id", null: false
-    t.text "notes"
-    t.json "metrics"
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
-    t.index ["progress_track_id"], name: "index_admin_progress_entries_on_progress_track_id"
-  end
-
-  create_table "admin_progress_tracks", force: :cascade do |t|
-    t.string "title"
+  create_table "personal_goals", force: :cascade do |t|
+    t.string "name"
+    t.bigint "user_id"
     t.string "category"
-    t.text "description"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.index ["user_id", "created_at"], name: "index_personal_goals_on_user_id_and_created_at"
+    t.index ["user_id"], name: "index_personal_goals_on_user_id"
   end
 
   create_table "sessions", force: :cascade do |t|
@@ -73,6 +66,14 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_11_214331) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["user_id"], name: "index_sessions_on_user_id"
+  end
+
+  create_table "trackers", force: :cascade do |t|
+    t.bigint "personal_goal_id"
+    t.integer "measure"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["personal_goal_id"], name: "index_trackers_on_personal_goal_id"
   end
 
   create_table "users", force: :cascade do |t|
@@ -85,6 +86,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_11_214331) do
 
   add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
-  add_foreign_key "admin_progress_entries", "admin_progress_tracks", column: "progress_track_id"
+  add_foreign_key "personal_goals", "users"
   add_foreign_key "sessions", "users"
+  add_foreign_key "trackers", "personal_goals"
 end

@@ -6,6 +6,9 @@ Rails.application.routes.draw do
   resource :session
   resources :passwords, param: :token
   resources :posts, only: [:index, :show]
+  resources :personal_goals do
+    resources :trackers
+  end
 
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
@@ -15,8 +18,7 @@ Rails.application.routes.draw do
 
     # Add your hobby models/features here as you build them
     resources :posts
-    resources :progress_tracks
-    resources :progress_entries
+
     # resources :projects
     # resources :tasks
   end

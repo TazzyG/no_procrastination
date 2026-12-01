@@ -1,0 +1,16 @@
+
+
+<% content_for :title, "Personal Goals" %>
+
+<h1>Personal Goals</h1>
+
+<div id="personal_goals">
+  <% @personal_goals.each do |personal_goal| %>
+    <%= render personal_goal %>
+    <p>
+      <%= link_to "Show this personal goal", personal_goal %>
+    </p>
+  <% end %>
+</div>
+
+<%= link_to "New Personal Poal", new_personal_goal_path %>

@@ -1,0 +1,21 @@
+
+
+<%= render @personal_goal %>
+
+
+<div>
+  <%= link_to "Edit this personal goal", edit_personal_goal_path(@personal_goal) %> |
+  <%= link_to "Back to personal goals", personal_goals_path %>
+
+  <%= button_to "Destroy this personal goal", @personal_goalk, method: :delete %>
+</div>
+
+<div>
+
+<h3> My Uploads</h3>
+
+<div class="list-group col-md-4">
+  <% link_to "Manage Trackers", personal_goals_path(@personal_goal), class: "list-group-item list-group-item-action" %>
+
+
+</div>

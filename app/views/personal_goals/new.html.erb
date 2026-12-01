@@ -1,0 +1,11 @@
+<% content_for :title, "New Personal Goal" %>
+
+<h1>New Personal Goal</h1>
+
+<%= render "form", personal_goalk: @personal_goal %>
+
+<br>
+
+<div>
+  <%= link_to "Back to personal goals", personal_goals_path %>
+</div>
