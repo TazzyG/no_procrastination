@@ -1,5 +1,6 @@
 class Tracker < ApplicationRecord
-  belongs_to :personal_goal, counter_cache: true
+  # belongs_to :personal_goal, counter_cache: true
+  belongs_to :personal_goal
   has_one :user, through: :personal_goals
 
   def progress
