@@ -30,7 +30,7 @@ class TrackersController < ApplicationController
   private
 
   def tracker_params
-    params.require(:tracker).permit(:measure)
+    params.require(:tracker).permit(:measure, :image)
   end
 
   def set_personal_goal

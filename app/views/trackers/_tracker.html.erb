@@ -6,6 +6,9 @@
   <div class = "col-md-6">
     <%= tracker.measure %> 
   </div>
+	<div class = "col-md-6">
+		<%= image_tag tracker.image.variant(:image), class: "img-responsive" if tracker.image.attached? %>
+	</div>
 </div>      
        
       
