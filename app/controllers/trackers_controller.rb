@@ -13,10 +13,14 @@ class TrackersController < ApplicationController
   def create
     @tracker = @personal_goal.trackers.create(tracker_params)
     @tracker.personal_goal_id = @personal_goal.id
-    if @tracker.save
-      redirect_to personal_goal_path(@personal_goal)
-    else
-      redirect_to "new"
+    respond_to do |format|
+      if @tracker.save
+        format.html { redirect_to personal_goal_path(@personal_goal), notice: "Tracker was successfully created." }
+        format.json { render personal_goal_path(@personal_goal), status: :created, location: personal_goal_path(@personal_goal) }
+      else
+        format.html { redirect_to personal_goal_path(@personal_goal), notice: "Tracker could not be created." }
+        format.json { render json: @tracker.errors, status: :unprocessable_content }
+      end
     end
   end
 
