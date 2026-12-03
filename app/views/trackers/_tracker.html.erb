@@ -1,18 +1,13 @@
-
-<div class = "row">
-  <div class = "col-md-6">
-    <%= tracker.created_at.try(:strftime,'%B %e, %Y')  %>
-  </div>
-  <div class = "col-md-6">
-    <%= tracker.measure %> 
-  </div>
-	<div class = "col-md-6">
-		<%= image_tag tracker.image.variant(:image), class: "img-responsive" if tracker.image.attached? %>
-	</div>
-</div>      
-       
-      
-     
-        
+	<div class= "card style= "width: 18rem;">
+			<%= image_tag tracker.image.variant(:image), class: "card-img-top" if tracker.image.attached? %>
+		<div class="card-body p-4 p-sm-5">
+			<h5 class="text-white-50 fst-italic lh-base mt-4">
+				<%= tracker.measure %> 
+			</h5>
+			<p>
+			<%= tracker.created_at.try(:strftime,'%B %e, %Y')  %>
+			</p>
+		</div>
+  </div>      
       
       

@@ -1,23 +1,52 @@
+<div class= "container"> 
 
 
-<%= render @personal_goal %>
+    
 
 
-<div>
-  <%= link_to "Edit this personal goal", edit_personal_goal_path(@personal_goal) %> |
-  <%= link_to "Back to personal goals", personal_goals_path %>
+    <div class="row justify-content-left">
+      <div class="col-12 col-sm-10 col-md-8 col-lg-5 col-xl-4">
+        <div class="card border-0 shadow-sm rounded-4">
+          <div class="card-body p-4 p-sm-5">
+            <%= render @personal_goal %>
+            <%= link_to  edit_personal_goal_path(@personal_goal) do %> 
+              <i class="fa-solid fa-pen-to-square"></i>
+            <% end %>
+           
 
-  <%= button_to "Destroy this personal goal", @personal_goalk, method: :delete %>
+            <%= link_to  @personal_goal, method: :delete do %>
+              <i class="fa-solid fa-trash"></i>
+            <% end %>
+
+             <%= link_to "Back to personal goals", personal_goals_path %>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-sm-10 col-md-8 col-lg-5 col-xl-4">
+        <div class="card border-0 shadow-sm rounded-4">
+          <div class="card-body p-4 p-sm-5">
+            <%= render "trackers/form"%>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+ 
+   
+      
+
+
+
 </div>
 
-<div>
-
-<h3> My Uploads</h3>
-
-<div class="list-group col-md-4">
-  <%= render "trackers/form"%>
-  <hr>
-  <%= render @personal_goal.trackers %>
-
+<div class= "container text-center mt-5">
+  <div class="row align-items-start">
+    <div class="col-6 col-sm-6 col-md-6 col-lg-6 col-xl-6">
+          <%= render @personal_goal.trackers %>
+    </div>
+    <div class="w-100 d-none d-md-block"></div>
+  </div>
+   
 
 </div>
+      
