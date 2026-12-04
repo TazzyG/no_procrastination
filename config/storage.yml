@@ -32,6 +32,5 @@ digitalocean:
   secret_access_key: <%= ENV["DIGITALOCEAN_SPACES_KEY"] %>
   region: tor1
   bucket: healthtrackers
-  endpoint: https://digitaloceanspaces.com
-
+  endpoint: https://healthtrackers.tor1.digitaloceanspaces.com
 
