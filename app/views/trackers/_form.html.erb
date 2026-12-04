@@ -1,28 +1,24 @@
-<form> 
+
 <%= form_for([@personal_goal, @personal_goal.trackers.build]) do |f| %>
 
-<div class="mb-3">
-<%= f.hidden_field :personal_goal_id %>
-</div>
-<div class="mb-3">
-	<%= f.label :track_results_for_today, class: "form-label" %>
-	
-	<%= f.number_field :measure, :step => "0.01", autofocus: true, class: "form-control" %>
-
-</div>
-<div class="mb-3">
-	<%= f.label :upload_image, class: "form-label" %>
-
-	<%= f.file_field :image, class: "form-control" %>
-	
-</div>
-
-	<%= f.submit "Track", class: "btn btn-primary w-100 py-w.5 rounded-3 fw-semibold mb-3" %>
-
+  <div class="form-group">
+  <%= f.hidden_field :personal_goal_id %>
+  </div>
+  <div class="form-group">
+    <%= f.label :track_results_for_today %><br />
+    <%= f.number_field :measure, :step => "0.01", autofocus: true, class: "form-control" %>
+  </div>
+	<div class="form-group">
+    <%= f.label :upload_image %><br />
+		<%= f.file_field :image, class: "form-control" %>
+  </div>
+  <div class="actions btn-group">
+    <%= f.submit "Track", class: "btn btn-primary" %>
+  </div>
 <% end %>
-</form>  
-
-			
+  
+  
+  
   
   
   
