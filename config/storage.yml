@@ -28,9 +28,10 @@ local:
 
 digitalocean:
   service: S3
-  access_key_id: <%= ENV['DIGITALOCEAN_SPACES_KEY_ID'] %> 
-  secret_access_key: <%= ENV['DIGITALOCEAN_SPACES_KEY'] %> 
-  region: tor1                                           
-  bucket: healthtrackers                           
+  access_key_id: <%= ENV["DIGITALOCEAN_SPACES_KEY_ID"] %>
+  secret_access_key: <%= ENV["DIGITALOCEAN_SPACES_KEY"] %>
+  region: tor1
+  bucket: healthtrackers
   endpoint: https://digitaloceanspaces.com
+
 
