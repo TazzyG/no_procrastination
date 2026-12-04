@@ -4,7 +4,7 @@ class TrackersController < ApplicationController
   require 'date'
 
   def index
-    @trackers = Tracker.all.order('created_at ASC')
+    @trackers = Tracker.all.order('created_at DESC')
   end
 
   def new
