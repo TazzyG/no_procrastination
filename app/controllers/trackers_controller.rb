@@ -36,9 +36,6 @@ class TrackersController < ApplicationController
   def set_personal_goal
      @personal_goal = PersonalGoal.find(params[:personal_goal_id])
   end
-  def set_tracker
-    @tracker = Tracker.find(params[:id])
-  end
 
 
 end

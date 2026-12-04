@@ -1,6 +1,7 @@
 service: no_procrastination
 image: lauriegloge/no_procrastination
 run_directory: .kamal-deploy
+deploy_timeout: 30
 
 registry:
   username: lauriegloge
@@ -13,7 +14,7 @@ env:
     # RAILS_ENV: production
     # NODE_ENV: production
     SOLID_QUEUE_IN_PUMA: true
-    
+
   secret:
     - RAILS_MASTER_KEY 
     - DATABASE_URL
@@ -55,6 +56,9 @@ proxy:
 aliases:
   console: app exec --reuse -i "bin/rails console"
   shell: app exec --reuse -i bash
+
+
+
 
 
 
