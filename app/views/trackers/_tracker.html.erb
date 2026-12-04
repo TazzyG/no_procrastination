@@ -1,5 +1,13 @@
 	<div class= "card" >
-			<%= image_tag tracker.image.variant(:image), class: "card-img-top" if tracker.image.attached? %>
+		<% if tracker.image.attached? %>
+			  <% variant = tracker.image.variant(:image).processed %>
+					<%= image_tag secure_representation_path(
+								signed_blob_id: variant.blob.signed_id,
+								variation_key: variant.variation.key,
+								filename: variant.blob.filename.to_s,
+								class: "card-img-top"
+							) %>
+		<% end %>
 		<div class="card-body p-4 p-sm-5">
 			<h5 class="text-white-50 fst-italic lh-base mt-4">
 				<%= tracker.measure %> 
@@ -10,4 +18,6 @@
 		</div>
   </div>      
       
+
+
       

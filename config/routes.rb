@@ -9,7 +9,10 @@ Rails.application.routes.draw do
   resources :personal_goals do
     resources :trackers
   end
-
+  get "/secure_blobs/:signed_id", to: "secure_blobs#show", as: :secure_blob
+  get "/secure_representations/:signed_blob_id/:variation_key/*filename",
+    to: "secure_representations#show",
+    as: :secure_representation
 
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
