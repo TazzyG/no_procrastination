@@ -30,7 +30,7 @@ digitalocean:
   service: S3
   access_key_id: <%= ENV['DIGITALOCEAN_SPACES_KEY_ID'] %> # Your Access Key ID
   secret_access_key: <%= ENV['DIGITALOCEAN_SPACES_KEY'] %>  # The exact LastPass name you used
-  region: nyc3                                           # Visible from your screenshot
-  bucket: simplicity2021nyc3                             # Visible from your screenshot
-  endpoint: https://digitaloceanspaces.com
+  region: tor1                                           # Visible from your screenshot
+  bucket: healthtrackers                            # Visible from your screenshot
+  endpoint: https://healthtrackers.tor1.digitaloceanspaces.com
 
